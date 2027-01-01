@@ -12,12 +12,13 @@ def main():
                 content = f.read()
             if content == EXPECTED:
                 print("PASS: entry.txt matches receipt byte-for-byte")
-                return
+                sys.exit(0)
             else:
                 print(f"FAIL: content mismatch")
                 print(f"expected {len(EXPECTED)} chars, got {len(content)} chars")
-                return
+                sys.exit(1)
     print("FAIL: entry.txt not found")
+    sys.exit(1)
 
 if __name__ == "__main__":
     main()
